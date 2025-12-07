@@ -1,0 +1,66 @@
+---
+layout: layouts/base.njk
+---
+
+<article class="room-detail">
+  <header class="room-hero" style="background-image: url('{{ room.images[0] }}')">
+    <div class="room-hero-overlay">
+      <h1>{{ room.name }}</h1>
+      <p class="room-category">{{ room.category | capitalize }}</p>
+    </div>
+  </header>
+
+  <div class="room-container">
+    <div class="room-gallery">
+      <div class="gallery-main">
+        <img id="mainImage" src="{{ room.images[0] }}" alt="{{ room.name }}" class="main-image">
+      </div>
+      <div class="gallery-thumbnails">
+        {% for image in room.images %}
+          <img src="{{ image }}" alt="{{ room.name }}" class="thumbnail" data-full="{{ image }}">
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="room-info">
+      <div class="room-header">
+        <div>
+          <h2>{{ room.name }}</h2>
+          <p class="room-meta">{{ room.size }} • Up to {{ room.occupancy }} guests</p>
+        </div>
+        <div class="room-price">
+          <span class="price-label">From</span>
+          <span class="price-amount">{{ room.price | price }}</span>
+          <span class="price-period">per night</span>
+        </div>
+      </div>
+
+      <p class="room-description">{{ room.description }}</p>
+
+      <section class="room-amenities">
+        <h3>Room Amenities</h3>
+        <ul class="amenities-list">
+          {% for amenity in room.amenities %}
+            <li>✓ {{ amenity }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="resort-amenities">
+        <h3>Resort Amenities</h3>
+        <ul class="amenities-list">
+          {% for amenity in site.amenities %}
+            <li>✓ {{ amenity.name }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <div class="room-cta">
+        <button class="btn btn-primary" onclick="openEnquiry('{{ room.name }}')">Book / Enquire Now</button>
+        <a href="/rooms/" class="btn btn-secondary">← Back to Rooms</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+{% include 'components/enquiry-form.njk' %}

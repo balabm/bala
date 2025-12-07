@@ -1,0 +1,33 @@
+# netlify.toml - Netlify Configuration
+
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+# Cache headers for static assets (1 hour)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, immutable"
+
+# Default cache for HTML (1 minute, so updates are seen quickly)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=60, must-revalidate"
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "no-referrer-when-downgrade"
+
+# Redirect trailing slashes (optional)
+[[redirects]]
+  from = "/:path/"
+  to = "/:path/index.html"
+  status = 200
+  force = false

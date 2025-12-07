@@ -1,0 +1,57 @@
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>{{ site.title }}</h3>
+      <p style="margin-bottom: 1rem;">{{ site.tagline }}</p>
+      <p style="color: #c4c4c4; font-size: 0.95rem;">{{ site.description }}</p>
+      <div class="social-links" style="margin-top: 1.5rem;">
+        <a href="{{ site.socialLinks.facebook }}" target="_blank" rel="noopener" style="margin-right: 1rem;">Facebook</a>
+        <a href="{{ site.socialLinks.instagram }}" target="_blank" rel="noopener" style="margin-right: 1rem;">Instagram</a>
+        <a href="{{ site.socialLinks.twitter }}" target="_blank" rel="noopener">Twitter</a>
+      </div>
+    </div>
+
+    <div class="footer-section">
+      <h4>Navigation</h4>
+      <ul style="list-style: none;">
+        <li style="margin-bottom: 0.5rem;"><a href="/">Home</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="/rooms/">Rooms & Suites</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="/amenities/">Amenities</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="/about/">About Us</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="/gallery/">Gallery</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Get In Touch</h4>
+      <p style="margin-bottom: 0.8rem;">
+        <strong>Address:</strong><br>
+        {{ site.address }}
+      </p>
+      <p style="margin-bottom: 0.8rem;">
+        <strong>Reservations:</strong><br>
+        <a href="tel:{{ site.phone }}" style="color: var(--gold);">{{ site.phone }}</a>
+      </p>
+      <p>
+        <strong>Email:</strong><br>
+        <a href="mailto:{{ site.email }}" style="color: var(--gold);">{{ site.email }}</a>
+      </p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Guest Services</h4>
+      <ul style="list-style: none;">
+        <li style="margin-bottom: 0.5rem;">🏊 Infinity Pool</li>
+        <li style="margin-bottom: 0.5rem;">💆 Spa & Wellness</li>
+        <li style="margin-bottom: 0.5rem;">🍽️ Fine Dining</li>
+        <li style="margin-bottom: 0.5rem;">🎩 24/7 Concierge</li>
+        <li>✨ Premium Service</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; {{ "now" | date("YYYY") }} {{ site.title }}. All rights reserved. | <a href="#" style="color: var(--muted);">Privacy Policy</a> | <a href="#" style="color: var(--muted);">Terms of Service</a></p>
+  </div>
+</footer>
